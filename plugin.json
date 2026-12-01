@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sesha",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Publish, verify, update, and react to shareable artifacts with Sesha (MCP 2026-07-28 & SEP-3415 events).",
   "author": {
     "name": "Sesha",

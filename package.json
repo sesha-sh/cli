@@ -1,6 +1,6 @@
 {
   "name": "@sesha.sh/cli",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Publish and share artifacts with Sesha from terminals and agents.",
   "type": "module",
   "license": "MIT",
