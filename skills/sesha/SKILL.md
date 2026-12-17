@@ -24,7 +24,7 @@ If setup is needed, run `agent setup --profile NAME --scopes artifacts:read,arti
 
 ## Publish or update
 
-- **New file:** upload the finished file. Single-file HTML must be self-contained. Supply a clear title; preserve the user's wording when provided.
+- **New file:** upload the finished file. Upload Markdown directly for docs and reports that include diagrams—Sesha's Markdown reader natively renders fenced \`\`\`mermaid diagrams, tables, task lists, callouts, footnotes, and highlighted code, so do not wrap Markdown + Mermaid in a custom HTML page. Single-file HTML must be self-contained. Supply a clear title; preserve the user's wording when provided.
 - **Existing file:** read its current revision, then replace content at the same artifact ID with that revision. Keep the share link. Identical content and file metadata need no new revision.
 - **Related files:** use a folder for HTML plus assets, a report plus images, or a document collection. Inspect its contents before uploading a directory. Several unrelated outputs can be separate artifacts.
 - **Existing folder:** use one `sesha upload ... --into FOLDER_ID` batch, MCP `sesha_upload_folder`, or `sesha_publish_folder_texts` for related inline text files. The complete bundle publishes atomically as one revision; unchanged batches keep the existing revision. Unlisted remote paths are retained. Remove paths only when the user requests it; folder restores that remove paths require delete permission.
@@ -64,7 +64,7 @@ Return the share URL, any generated password and the expiration to the user. Del
 
 ## Recipient experience
 
-Folders can open as a collection, image gallery or HTML index. The Sesha bar switches HTML/Gallery/List where applicable; List entries open rich readers. Relative links inside authored HTML resolve to raw assets. Use the folder's List view when the recipient needs the Markdown/image/document readers.
+Folders can open as a collection, image gallery or HTML index. The Sesha bar switches HTML/Gallery/List where applicable; List entries open rich readers. Relative links inside authored HTML resolve to raw assets and stay inside the frame; external links and links to other Sesha artifacts open in a new tab while top-level frame navigation remains blocked. Use the folder's List view when the recipient needs the Markdown/image/document readers.
 
 Publishing-source labels are client-reported tool names, not verified model identities; users can hide them in artifact settings. Private connection names and activity remain private. Folder revisions pin HTML and supporting assets together. Restore with `artifacts restore` or `sesha_restore_version`; keep the current password, expiry and metadata. History starts at the first atomic publication; earlier overwritten content cannot be recovered. Business membership and SSO are not available yet.
 
